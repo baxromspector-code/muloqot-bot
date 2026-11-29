@@ -48,7 +48,7 @@ INSTAGRAM_URL = os.getenv("INSTAGRAM_URL", "https://instagram.com/kiut.muloqot")
 BUTTON_ICONS = os.getenv("BUTTON_ICONS", "1") not in ("0", "false", "no", "")
 
 # Guvohnoma va chipta dizayni: diplomat | light | un_blue | gold
-CARD_THEME = os.getenv("CARD_THEME", "diplomat")
+CARD_THEME = os.getenv("CARD_THEME", "light")
 
 ASSETS = BASE_DIR / "assets"
 DOCS = BASE_DIR / "docs"
