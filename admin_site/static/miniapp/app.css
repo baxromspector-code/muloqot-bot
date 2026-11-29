@@ -8,7 +8,7 @@
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --serif: "Source Serif 4", "Georgia", "Times New Roman", serif;
   --shadow: 0 1px 2px rgba(20,33,61,.05), 0 6px 18px -12px rgba(20,33,61,.18);
-  --seg-bg: #ebe7de; --pass-a: #213a68; --pass-b: #1b2f55; --pass-c: #16264a; --pass-acc-rgb: 214,190,140; --logo-op: .1;
+  --seg-bg: #ebe7de; --pass-a: #213a68; --pass-b: #1b2f55; --pass-c: #16264a; --pass-acc-rgb: 214,190,140; --logo-op: .17;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { overscroll-behavior-y: none; background: var(--bg); }
@@ -28,11 +28,11 @@ a { color: var(--navy2); }
 .glow::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(96vw, 520px); aspect-ratio: 540 / 643;
   margin: calc(min(96vw, 520px) * -643 / 1080) 0 0 calc(min(96vw, 520px) / -2);
   background: url("/static/miniapp/logo-bg.webp") center / contain no-repeat;
-  opacity: var(--logo-op); filter: blur(1.2px) saturate(.8); will-change: transform;
+  opacity: var(--logo-op); filter: saturate(.9); will-change: transform;
   transform-origin: 50% 78%;  /* daraxt tanasi asosi atrofida chayqaladi */
-  animation: logoSway 7s ease-in-out infinite; }
+  animation: logoSway 4.2s ease-in-out infinite; }
 .glow::after { content: ""; position: absolute; inset: 0;
-  background: radial-gradient(75% 60% at 50% 50%, transparent 45%, var(--bg) 100%); }
+  background: radial-gradient(85% 70% at 50% 50%, transparent 62%, var(--bg) 100%); }
 /* shamoldagi daraxt: ildiz atrofida u yoq-bu yoqqa tebranadi, sekin «nafas oladi» */
 @keyframes logoSway {
   0%   { transform: translate3d(-6px, 0, 0) rotate(-3.5deg) scale(1); }
@@ -262,21 +262,21 @@ details.faq .rich { padding-bottom: 14px; color: var(--muted); }
 
 /* ================= DIZAYN VARIANTLARI (html[data-theme]) =================
    rasmiy (standart) — fil suyagi, to'q ko'k, oltin
-   tun     — «Diplomat tungi»: to'q ko'k fon, oltin urg'ular
+   tun     — «Diplomat tungi»: qora fon, oltin urg'ular
    oq      — oq minimal, KIUT ko'ki, serifsiz sarlavhalar
    bmt     — BMT havorang-ko'k, yorug' va toza                                  */
 html[data-theme="tun"] {
-  --bg: #0e1729; --surface: rgba(255,255,255,.055); --solid: #15213a; --surface2: rgba(255,255,255,.04);
+  --bg: #000000; --surface: rgba(255,255,255,.06); --solid: #121212; --surface2: rgba(255,255,255,.04);
   --line: rgba(255,255,255,.10); --line2: rgba(255,255,255,.17);
   --text: #e7ebf3; --muted: #a4adbe; --faint: #7d8699; --ink: #f1e8d6;
   --navy: #b8955a; --navy2: #c9a86d; --navy-soft: rgba(184,149,90,.15); --gold: #d6be8c; --gold-soft: rgba(214,190,140,.12);
-  --seg-bg: rgba(255,255,255,.06); --pass-a: #22365e; --pass-b: #182848; --pass-c: #101b33; --pass-acc-rgb: 214,190,140; --logo-op: .07;
+  --seg-bg: rgba(255,255,255,.06); --pass-a: #2a2a2a; --pass-b: #1a1a1a; --pass-c: #0c0c0c; --pass-acc-rgb: 214,190,140; --logo-op: .15;
   --shadow: 0 10px 24px -16px rgba(0,0,0,.7);
 }
-html[data-theme="tun"] .glow::before { filter: blur(1.2px) grayscale(.2) brightness(1.6); }
-html[data-theme="tun"] .day.on, html[data-theme="tun"] .opt.on, html[data-theme="tun"] .btn.primary, html[data-theme="tun"] .msg.user { color: #10192c; }
-html[data-theme="tun"] .day.on b { color: #10192c; }
-html[data-theme="tun"] .seg button.on { color: #10192c; }
+html[data-theme="tun"] .glow::before { filter: grayscale(.2) brightness(1.7); }
+html[data-theme="tun"] .day.on, html[data-theme="tun"] .opt.on, html[data-theme="tun"] .btn.primary, html[data-theme="tun"] .msg.user { color: #0a0a0a; }
+html[data-theme="tun"] .day.on b { color: #0a0a0a; }
+html[data-theme="tun"] .seg button.on { color: #0a0a0a; }
 html[data-theme="tun"] .skel { background: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.08) 37%, rgba(255,255,255,.04) 63%); background-size: 400% 100%; }
 
 html[data-theme="oq"] {
@@ -284,7 +284,7 @@ html[data-theme="oq"] {
   --line: #e6e9ef; --line2: #d3d9e3; --text: #10203d; --muted: #5d6779; --faint: #8e96a5; --ink: #0b2a5b;
   --navy: #0b4ea2; --navy2: #0a428a; --navy-soft: #eaf1fb; --gold: #0b4ea2; --gold-soft: #eaf1fb;
   --serif: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
-  --seg-bg: #f1f4f8; --pass-a: #1260c4; --pass-b: #0b4ea2; --pass-c: #083b7c; --pass-acc-rgb: 214,229,250; --logo-op: .07;
+  --seg-bg: #f1f4f8; --pass-a: #1260c4; --pass-b: #0b4ea2; --pass-c: #083b7c; --pass-acc-rgb: 214,229,250; --logo-op: .13;
   --shadow: 0 1px 2px rgba(11,42,91,.05), 0 8px 20px -14px rgba(11,42,91,.22);
 }
 html[data-theme="oq"] .hello h1, html[data-theme="oq"] .sec-h h2, html[data-theme="oq"] .sheetcard h2 { letter-spacing: -.02em; font-weight: 750; }
@@ -294,7 +294,7 @@ html[data-theme="bmt"] {
   --bg: #eef5fa; --surface: rgba(255,255,255,.86); --solid: #ffffff; --surface2: #f6fafd;
   --line: #d9e6ef; --line2: #c3d6e4; --text: #0c2a43; --muted: #557086; --faint: #86a0b3; --ink: #0b3a5d;
   --navy: #0072bc; --navy2: #005d9a; --navy-soft: #e3f1fa; --gold: #0093d5; --gold-soft: #e1f3fb;
-  --seg-bg: #e2edf5; --pass-a: #0089d0; --pass-b: #0072bc; --pass-c: #005891; --pass-acc-rgb: 255,255,255; --logo-op: .1;
+  --seg-bg: #e2edf5; --pass-a: #0089d0; --pass-b: #0072bc; --pass-c: #005891; --pass-acc-rgb: 255,255,255; --logo-op: .16;
   --shadow: 0 1px 2px rgba(11,58,93,.05), 0 8px 20px -14px rgba(11,58,93,.25);
 }
 
@@ -335,7 +335,7 @@ html.mode-anim, html.mode-anim *, html.mode-anim *::before, html.mode-anim *::af
 /* ================= PASTKI MENYU: ramkasiz shisha =================
    Ekran chetidan ajralgan suzuvchi shisha panel (chiziq yo'q), faol bo'lim ostida shisha plashka sirpanadi. */
 :root { --bar-glass: rgba(255,255,255,.64); --chip-glass: rgba(27,47,85,.09); }
-html[data-theme="tun"] { --bar-glass: rgba(20,31,54,.62); --chip-glass: rgba(214,190,140,.16); }
+html[data-theme="tun"] { --bar-glass: rgba(24,24,24,.66); --chip-glass: rgba(214,190,140,.16); }
 html[data-theme="oq"], html[data-theme="bmt"] { --chip-glass: color-mix(in srgb, var(--navy) 10%, transparent); }
 .tabbar { left: 50%; right: auto; bottom: calc(10px + var(--safe-b)); width: min(520px, calc(100% - 24px)); height: 64px; padding: 0 6px;
   transform: translateX(-50%) translateZ(0); border: 0; border-radius: 24px;
