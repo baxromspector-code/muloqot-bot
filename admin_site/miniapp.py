@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 import cards
 import db
 import photos
-from config import ADMIN_CHAT_ID, BOT_TOKEN, DOCS, SITE_DEFAULTS
+from config import ADMIN_CHAT_ID, BOT_TOKEN, DOCS, NO_REGISTER_IDS, SITE_DEFAULTS
 from texts import member_level, DIRECTIONS, LANG_NAMES, LANGS, OPTIONS, T, opt, strip_emoji, t
 
 log = logging.getLogger("miniapp")
@@ -55,7 +55,11 @@ def check_init_data(raw: str) -> dict:
 
 
 async def tg_user(x_tg_init: str = Header("", alias="X-Tg-Init")) -> dict:
-    return check_init_data(x_tg_init)
+    tg = check_init_data(x_tg_init)
+    if tg.get("id") in NO_REGISTER_IDS:  # bot egasi — ro'yxatdan o'tish shart emas
+        name = " ".join(x for x in (tg.get("first_name"), tg.get("last_name")) if x)
+        await db.ensure_registered(tg["id"], name, tg.get("username"))
+    return tg
 
 
 async def reg_user(tg: dict = Depends(tg_user)) -> dict:

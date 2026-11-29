@@ -10,7 +10,7 @@ from aiogram.types import CallbackQuery, FSInputFile, Message
 
 import db
 import keyboards as kb
-from config import ADMIN_CHAT_ID, DOCS, INSTAGRAM_URL, TELEGRAM_URL
+from config import ADMIN_CHAT_ID, DOCS, INSTAGRAM_URL, NO_REGISTER_IDS, TELEGRAM_URL
 from handlers.membership import start_join
 from handlers.start import edit_single_field, start_registration
 from states import Appeal, Reg
@@ -29,7 +29,7 @@ async def registered_user(message: Message, state: FSMContext):
         if not (current and current.startswith(Reg.__name__)):
             await message.answer(t("need_register", user["lang"] if user else "uz"))
         return None
-    if not user["photo_id"]:  # surat majburiy: avval ro'yxatdan o'tganlardan ham so'raladi
+    if not user["photo_id"] and user["user_id"] not in NO_REGISTER_IDS:  # surat majburiy (bot egasidan tashqari)
         await message.answer(t("need_photo", user["lang"]))
         await edit_single_field(message, state, user["lang"], "photo_id", required=True)
         return None

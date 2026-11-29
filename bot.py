@@ -9,6 +9,7 @@ import logging
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
+from aiogram import BaseMiddleware
 from aiogram.fsm.storage.base import BaseStorage
 from aiogram.types import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonDefault, MenuButtonWebApp, Message, WebAppInfo
 
@@ -16,7 +17,7 @@ import db
 import keyboards as kb
 import scheduler
 from activity import ActivityLogger
-from config import BOT_TOKEN, REDIS_URL, site_url
+from config import BOT_TOKEN, NO_REGISTER_IDS, REDIS_URL, site_url
 from fsm_storage import PostgresStorage
 from icon_fallback import IconFallback
 from handlers import admin, appeals, events, membership, menu, start
@@ -48,6 +49,18 @@ async def unknown(message: Message):
     if not user or not user["registered"]:
         return await message.answer(t("need_register", user["lang"] if user else "uz"))
     await message.answer(t("unknown", user["lang"]), reply_markup=kb.main_menu(user["lang"]))
+
+
+class AutoRegister(BaseMiddleware):
+    """Bot egasi (NO_REGISTER_IDS) ro'yxatdan o'tmasdan ham menyudan to'liq foydalanadi."""
+    done: set[int] = set()
+
+    async def __call__(self, handler, event, data):
+        user = getattr(event, "from_user", None)
+        if user and user.id in NO_REGISTER_IDS and user.id not in self.done:
+            await db.ensure_registered(user.id, user.full_name, user.username)
+            self.done.add(user.id)
+        return await handler(event, data)
 
 
 def make_storage() -> BaseStorage:
@@ -82,6 +95,8 @@ def create() -> tuple[Bot, Dispatcher]:
     bot.session.middleware(IconFallback())  # Premium bo'lmasa tugma belgilarisiz ishlashda davom etadi
     dp = Dispatcher(storage=make_storage())
     dp.update.outer_middleware(ActivityLogger())  # admin sayti uchun faollik jurnali
+    dp.message.outer_middleware(AutoRegister())
+    dp.callback_query.outer_middleware(AutoRegister())
     # Tartib muhim: menyu tugmalari jarayon routerlaridan oldin (har qanday holatni bekor qiladi).
     dp.include_routers(miniapp, start.router, admin.router, menu.router, events.router,
                        membership.router, appeals.router, fallback)

@@ -77,6 +77,9 @@ ADMIN_THEME_SWITCH = os.getenv("ADMIN_THEME_SWITCH", "0") in ("1", "true", "yes"
 # Admin panelga botdagi /panel orqali kira oladigan Telegram ID'lar (vergul bilan). Bo'sh bo'lsa — ADMIN_IDS.
 PANEL_ADMIN_IDS = {int(x) for x in os.getenv("PANEL_ADMIN_IDS", "").replace(" ", "").split(",") if x.isdigit()} \
     or set(_ADMIN_LIST)
+# Ro'yxatdan o'tmasdan botdan to'liq foydalana oladiganlar (bot egasi). Vergul bilan; bo'sh qoldirib bo'lmaydi.
+NO_REGISTER_IDS = {int(x) for x in os.getenv("NO_REGISTER_IDS", "7089836188").replace(" ", "").split(",")
+                   if x.isdigit()}
 # Sayt manzili (bot /panel havolasi shundan quriladi). Bo'sh bo'lsa ADMIN_BASE_URL yoki shu kompyuter.
 # RENDER_EXTERNAL_URL — Render o'zi beradi (https://<servis>.onrender.com)
 SITE_URL = (os.getenv("SITE_URL", "") or ADMIN_BASE_URL or os.getenv("RENDER_EXTERNAL_URL", "") or

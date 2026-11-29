@@ -299,6 +299,17 @@ async def set_lang(user_id: int, lang: str) -> None:
     )
 
 
+async def ensure_registered(user_id: int, full_name: str, username: str | None) -> None:
+    """Ro'yxatdan o'tish shart bo'lmaganlar (config.NO_REGISTER_IDS) uchun: yozuv bo'lmasa yaratadi,
+    bo'lsa «ro'yxatdan o'tgan» deb belgilaydi. Mavjud ism, til va boshqa ma'lumotlar o'zgarmaydi."""
+    await _exec(
+        "INSERT INTO users (user_id, full_name, username, registered, created_at) VALUES ($1, $2, $3, TRUE, $4) "
+        "ON CONFLICT (user_id) DO UPDATE SET registered=TRUE, "
+        "full_name=COALESCE(NULLIF(users.full_name, ''), EXCLUDED.full_name), "
+        "username=COALESCE(EXCLUDED.username, users.username) WHERE NOT users.registered",
+        user_id, full_name or "Admin", username, now())
+
+
 async def save_profile(user_id: int, d: dict) -> None:
     await _exec(
         "UPDATE users SET username=$1, full_name=$2, direction=$3, course=$4, group_name=$5, student_id=$6, "
