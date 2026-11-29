@@ -36,7 +36,8 @@ KINDS = ("question", "suggestion", "complaint")
 
 
 # ---------------- Telegram imzosini tekshirish ----------------
-def check_init_data(raw: str) -> dict:
+def verify_signed(raw: str) -> dict:
+    """Telegram imzolagan satr (initData yoki requestContact javobi): HMAC va muddatini tekshiradi."""
     if not raw or not BOT_TOKEN:
         raise HTTPException(401, "no init data")
     pairs = dict(parse_qsl(raw, keep_blank_values=True))
@@ -48,7 +49,11 @@ def check_init_data(raw: str) -> dict:
         raise HTTPException(401, "bad signature")
     if time.time() - int(pairs.get("auth_date") or 0) > INIT_MAX_AGE:
         raise HTTPException(401, "expired")
-    user = json.loads(pairs.get("user") or "{}")
+    return pairs
+
+
+def check_init_data(raw: str) -> dict:
+    user = json.loads(verify_signed(raw).get("user") or "{}")
     if not isinstance(user.get("id"), int):
         raise HTTPException(401, "no user")
     return user
@@ -168,8 +173,9 @@ async def me(tg: dict = Depends(tg_user)):
     user = await db._one(ME_SQL, tg["id"], db.semester_start(), db.month_start())
     links = {"bot": SITE_DEFAULTS["bot"], "telegram": SITE_DEFAULTS["telegram"], "instagram": SITE_DEFAULTS["instagram"]}
     if not user or not user["registered"]:
-        return {"registered": False, "first_name": tg.get("first_name", ""), "links": links,
-                "lang": (user or {}).get("lang", "uz")}
+        lang = (user or {}).get("lang") or "uz"
+        return {"registered": False, "first_name": tg.get("first_name", ""), "links": links, "lang": lang,
+                "directions": DIRECTIONS, "consent": tg_html(strip_emoji(t("consent", lang)))}
     lang = user["lang"]
     went, held, points, month_points, rank = (user["went"], user["held"], user["points"], user["month_points"],
                                               user["rank"])
@@ -224,6 +230,95 @@ async def edit_profile(data: dict = Body(...), user: dict = Depends(reg_user)):
     for field, value in (("full_name", name), ("direction", direction), ("course", course),
                          ("group_name", group), ("student_id", sid)):
         await db.update_user_field(user["user_id"], field, value)
+    return {"ok": True}
+
+
+# ---------------- ilova orqali ro'yxatdan o'tish (botdagi bilan bir xil maydonlar va tekshiruvlar) ----------------
+MAX_PHOTO = 8 * 1024 * 1024
+_face_tries: dict[int, int] = {}   # yuz aniqlanmasa 2-urinishda qabul qilinadi (botdagi kabi)
+
+
+def _contact_phone(raw: str, user_id: int) -> str | None:
+    """requestContact javobi Telegram imzosi bilan keladi — raqamni soxtalashtirib bo'lmaydi."""
+    try:
+        contact = json.loads(verify_signed(raw).get("contact") or "{}")
+    except (HTTPException, ValueError):
+        return None
+    phone = str(contact.get("phone_number") or "")
+    if contact.get("user_id") != user_id or not phone:
+        return None
+    return phone if phone.startswith("+") else "+" + phone
+
+
+async def _photo_file_id(user_id: int, name: str, data: bytes) -> str:
+    """Telegram file_id kerak (bot va guvohnoma shuni ishlatadi): suratni foydalanuvchining o'ziga yuboramiz."""
+    from aiogram.types import BufferedInputFile
+    from utils import h
+    photo = BufferedInputFile(data, "photo.jpg")
+    try:
+        msg = await bot().send_photo(user_id, photo, caption="✅ Surat qabul qilindi (ilova orqali ro'yxatdan o'tish).")
+    except Exception:  # foydalanuvchi botga hali yozmagan bo'lsa — surat admin chatiga
+        if not ADMIN_CHAT_ID:
+            raise
+        msg = await bot().send_photo(ADMIN_CHAT_ID, photo, caption=f"📸 Ilova orqali ro'yxatdan o'tgan: {h(name)} ({user_id})")
+    return msg.photo[-1].file_id
+
+
+@router.post("/register")
+async def register_user(data: dict = Body(...), tg: dict = Depends(tg_user)):
+    import base64
+    import qr
+    uid = tg["id"]
+    user = await db.get_user(uid)
+    if user and user["registered"]:
+        return {"ok": True}
+    name = " ".join(str(data.get("full_name", "")).split())
+    group = str(data.get("group_name", "")).strip()
+    sid = str(data.get("student_id", "")).strip()
+    direction, course = data.get("direction"), str(data.get("course", ""))
+    if not 3 <= len(name) <= 80:
+        return _err("Ism-familiya 3–80 belgi bo'lsin")
+    if direction not in DIRECTIONS:
+        return _err("Yo'nalishni ro'yxatdan tanlang")
+    if course not in ("1", "2", "3", "4", "M"):
+        return _err("Kursni tanlang")
+    if not 1 <= len(group) <= 20:
+        return _err("Guruh nomini yozing (20 belgigacha)")
+    if not STUDENT_ID_RE.match(sid):
+        return _err("Talaba ID: 3–30 ta harf, raqam, - yoki /")
+    phone = _contact_phone(str(data.get("contact") or ""), uid)
+    if not phone:
+        return _err("Telefon raqamini «Raqamni yuborish» tugmasi orqali yuboring")
+    if data.get("consent") is not True:
+        return _err("Ma'lumotlarni qayta ishlashga rozilik bering")
+    try:
+        img = base64.b64decode(str(data.get("photo") or "").split(",")[-1], validate=True)
+    except ValueError:
+        img = b""
+    if not img or len(img) > MAX_PHOTO:
+        return _err("Yuzingiz aniq ko'rinadigan surat tanlang")
+    tries = _face_tries.get(uid, 0) + 1
+    if not await asyncio.to_thread(qr.has_face, img) and tries < 2:
+        _face_tries[uid] = tries
+        return _err("Suratda yuz aniqlanmadi. Yorug' joyda, yuzingiz to'liq ko'rinadigan surat tanlang", 422)
+    _face_tries.pop(uid, None)
+    try:
+        file_id = await _photo_file_id(uid, name, img)
+    except Exception:
+        log.warning("Surat Telegram'ga yuklanmadi", exc_info=True)
+        return _err("Suratni saqlab bo'lmadi, birozdan keyin qayta urinib ko'ring", 502)
+    lang = (user or {}).get("lang") or "uz"
+    await db.set_lang(uid, lang)   # yozuv yo'q bo'lsa yaratiladi (ilova botdan oldin ochilgan bo'lishi mumkin)
+    username = tg.get("username")
+    await db.save_profile(uid, {"username": f"@{username}" if username else None, "full_name": name,
+                                "direction": direction, "course": course, "group_name": group, "student_id": sid,
+                                "phone": phone, "photo_id": file_id})
+    await db.save_user_photo(uid, file_id, img)
+    try:
+        import keyboards as kb
+        _later(bot().send_message(uid, t("registered", lang), reply_markup=kb.main_menu(lang)), "registered")
+    except Exception:
+        pass
     return {"ok": True}
 
 

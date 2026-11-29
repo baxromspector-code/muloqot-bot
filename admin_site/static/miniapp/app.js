@@ -44,6 +44,8 @@ const haptic = (k = "light") => { try { TG.HapticFeedback.impactOccurred(k); } c
 const notifyH = (k) => { try { TG.HapticFeedback.notificationOccurred(k); } catch {} };
 
 const I = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  phone: '<path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', pin: '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
   users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>', check: '<path d="m5 12 5 5L20 7"/>',
   ticket: '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v2M13 11v2M13 16v2"/>',
@@ -144,13 +146,108 @@ $("#scrim").onclick = closeSheet;
 try { TG.BackButton.onClick(closeSheet); } catch {}
 const openLink = (url) => { try { url.startsWith("https://t.me/") ? TG.openTelegramLink(url) : TG.openLink(url); } catch { window.open(url, "_blank"); } };
 
-/* ---------------- ro'yxatdan o'tmaganlar ---------------- */
+/* ---------------- ro'yxatdan o'tmaganlar: ilovaning o'zida ro'yxatdan o'tish ---------------- */
 function gate(me) {
   $("#tabbar").hidden = true;
-  $("#view").innerHTML = `<div class="gate fade"><img src="/static/logo.png" alt=""><h1>MULOQOT</h1>
-    <p>${INIT ? "Ilovadan foydalanish uchun avval botda ro'yxatdan o'ting: ism, yo'nalish, guruh, talaba ID, surat va telefon raqami so'raladi." : "Bu ilova Telegram ichida ishlaydi. Botni oching va «Ilova» tugmasini bosing."}</p>
-    <button class="btn primary w press" id="goBot" style="max-width:320px">Botda ro'yxatdan o'tish</button></div>`;
-  $("#goBot").onclick = () => { openLink(me.links.bot); try { TG.close(); } catch {} };
+  if (!INIT || !me.directions) {
+    $("#view").innerHTML = `<div class="gate fade"><img src="/static/logo.png" alt=""><h1>MULOQOT</h1>
+      <p>Bu ilova Telegram ichida ishlaydi. Botni oching va «Ilova» tugmasini bosing.</p>
+      <button class="btn primary w press" id="goBot" style="max-width:320px">Botni ochish</button></div>`;
+    $("#goBot").onclick = () => { openLink(me.links.bot); try { TG.close(); } catch {} };
+    return;
+  }
+  regForm(me);
+}
+
+/* surat telefonda kichraytiriladi (1280px gacha JPEG) — tez yuklanadi */
+function shrinkPhoto(file) {
+  return new Promise((ok, bad) => {
+    const url = URL.createObjectURL(file); const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(im.width, im.height));
+      const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      ok(c.toDataURL("image/jpeg", 0.88));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); bad(new Error("Rasmni ochib bo'lmadi, boshqa surat tanlang")); };
+    im.src = url;
+  });
+}
+
+function regForm(me) {
+  const R = { course: null, photo: null, contact: null, phone: null };
+  const first = esc(me.first_name || "");
+  $("#view").innerHTML = `<div class="reg fade">
+    <div class="reg-head"><img src="/static/logo.png" alt=""><div><small>MULOQOT klubi</small><h1>Ro'yxatdan o'tish</h1></div></div>
+    <p class="reg-sub">${first ? first + ", m" : "M"}a'lumotlaringizni to'ldiring — bir daqiqa vaqt oladi. Hammasi bot va saytda ham saqlanadi.</p>
+    <div class="glass reg-card">
+      <label class="field"><span>Ism-familiya</span><input class="inp" id="rName" maxlength="80" placeholder="Masalan: Aliyev Vali" autocomplete="name"></label>
+      <label class="field"><span>Yo'nalish</span><select class="inp" id="rDir"><option value="" selected disabled>Tanlang…</option>${me.directions.map((d) => `<option>${esc(d)}</option>`).join("")}</select></label>
+      <div class="field"><span>Kurs</span><div class="opts" id="rCourse">${["1", "2", "3", "4", "M"].map((c) => `<button type="button" class="opt" data-v="${c}">${c === "M" ? "Magistratura" : c + "-kurs"}</button>`).join("")}</div></div>
+      <label class="field"><span>Guruh</span><input class="inp" id="rGroup" maxlength="20" placeholder="Masalan: IR-23"></label>
+      <label class="field"><span>Talaba ID</span><input class="inp" id="rSid" maxlength="30" placeholder="Talaba guvohnomasidagi raqam"></label>
+    </div>
+    <div class="glass reg-card">
+      <div class="field"><span>Surat</span>
+        <label class="reg-photo press" id="rPhotoBox"><input type="file" accept="image/*" id="rPhoto" class="vh">
+          <i id="rPhotoPrev">${ic("user")}</i><div><b id="rPhotoT">Surat tanlash</b><small>Yuzingiz aniq ko'rinsin (3×4 yoki selfi). Guvohnomaga qo'yiladi.</small></div></label></div>
+      <div class="field"><span>Telefon raqami</span>
+        <button type="button" class="reg-photo press" id="rPhone"><i>${ic("phone")}</i><div><b id="rPhoneT">Raqamni yuborish</b><small>Telegram'dagi raqamingiz bir bosishda yuboriladi.</small></div></button></div>
+    </div>
+    <div class="glass reg-card reg-consent"><div class="reg-ctext">${me.consent || ""}</div>
+      <label class="reg-check"><input type="checkbox" id="rAgree"><span>Roziman</span></label></div>
+    <button class="btn primary w press" id="rSend">Ro'yxatdan o'tish</button>
+  </div>`;
+  const v = $("#view");
+  $$("#rCourse .opt", v).forEach((b) => (b.onclick = () => { R.course = b.dataset.v; $$("#rCourse .opt", v).forEach((x) => x.classList.toggle("on", x === b)); haptic(); }));
+  $("#rPhoto").onchange = safe(async (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    R.photo = await shrinkPhoto(f);
+    $("#rPhotoPrev").innerHTML = `<img src="${R.photo}" alt="">`; $("#rPhotoT").textContent = "Surat tanlandi — almashtirish";
+    $("#rPhotoBox").classList.add("done"); haptic();
+  });
+  const OLD_TG = "Telegram ilovasini yangilang yoki botda ro'yxatdan o'ting";
+  $("#rPhone").onclick = () => {
+    if (!TG || !TG.requestContact || !(TG.isVersionAtLeast && TG.isVersionAtLeast("6.9"))) return toast(OLD_TG, false);
+    TG.requestContact((shared, res) => {
+      if (!shared) return toast("Raqam yuborilmadi", false);
+      if (!res || !res.response) return toast(OLD_TG, false);
+      R.contact = res.response;
+      const c = (res.responseUnsafe && res.responseUnsafe.contact) || {};
+      R.phone = c.phone_number ? (String(c.phone_number).startsWith("+") ? c.phone_number : "+" + c.phone_number) : "Yuborildi";
+      $("#rPhoneT").textContent = R.phone; $("#rPhone").classList.add("done"); notifyH("success");
+    });
+  };
+  const askWrite = () => new Promise((ok) => {
+    const u = (TG.initDataUnsafe || {}).user || {};
+    if (u.allows_write_to_pm || !TG.requestWriteAccess) return ok();
+    try { TG.requestWriteAccess(() => ok()); } catch { ok(); }
+  });
+  $("#rSend").onclick = safe(async () => {
+    const body = { full_name: $("#rName").value, direction: $("#rDir").value, course: R.course, group_name: $("#rGroup").value,
+                   student_id: $("#rSid").value, photo: R.photo, contact: R.contact, consent: $("#rAgree").checked };
+    if (body.full_name.trim().length < 3) throw new Error("Ism-familiyangizni yozing");
+    if (!body.direction) throw new Error("Yo'nalishni tanlang");
+    if (!body.course) throw new Error("Kursni tanlang");
+    if (!body.group_name.trim()) throw new Error("Guruhni yozing");
+    if (!body.student_id.trim()) throw new Error("Talaba ID'ni yozing");
+    if (!R.photo) throw new Error("Surat tanlang");
+    if (!R.contact) throw new Error("Telefon raqamini yuboring");
+    if (!body.consent) throw new Error("Rozilik belgisini qo'ying");
+    await askWrite();
+    const btn = $("#rSend"); btn.disabled = true; btn.textContent = "Yuborilmoqda…";
+    try { await api("/register", { method: "POST", body }); }
+    catch (e) {
+      btn.disabled = false; btn.textContent = "Ro'yxatdan o'tish";
+      if (/yuz/i.test(e.message)) { R.photo = null; $("#rPhotoBox").classList.remove("done"); $("#rPhotoPrev").innerHTML = ic("user"); $("#rPhotoT").textContent = "Boshqa surat tanlash"; }
+      throw e;
+    }
+    toast("Ro'yxatdan o'tdingiz!");
+    S.me = await api("/me");
+    $("#tabbar").hidden = false; S.tab = "home"; moveInd("home");
+    await render();
+    (window.requestIdleCallback || setTimeout)(prefetch, { timeout: 1500 });
+  });
 }
 
 /* ---------------- effektlar ---------------- */
