@@ -47,7 +47,7 @@ HELP = (
     "/events — tadbirlarni boshqarish (yopish, yakunlash, eslatma, ishtirokchilar)\n"
     "/check KOD — kirishda chiptani tekshirish (EVT-0001 yoki QR matni)\n"
     "/ball ID|MLQ-26-001 SON sabab — ball qo'shish (manfiy son — ayirish)\n"
-    "/daraja MLQ-26-001 yetakchi|ekspert|faxriy|avto — a'zolik darajasi\n"
+    "/daraja MLQ-26-001 faol|ekspert|mentor|faxriy|avto — a'zolik darajasi\n"
     "/addfaq · /faqlist · /delfaq ID — savol-javoblar\n"
     "/broadcast — barcha foydalanuvchilarga xabar\n"
     "/export — a'zolar va arizalar (CSV)\n"
@@ -417,20 +417,20 @@ async def cmd_ball(message: Message, command: CommandObject, bot: Bot):
     await message.answer(f"⭐ {h(user['full_name'])}: {amount:+d} ({h(reason)}). Jami: {total}")
 
 
-LEVEL_ALIASES = {"yetakchi": "leader", "leader": "leader", "ekspert": "expert", "mentor": "expert",
-                 "expert": "expert", "faxriy": "honorary", "honorary": "honorary",
+LEVEL_ALIASES = {"faol": "active", "active": "active", "ekspert": "expert", "expert": "expert",
+                 "mentor": "mentor", "faxriy": "honorary", "honorary": "honorary",
                  "avto": None, "auto": None, "yoq": None, "yo'q": None}
 
 
 @router.message(Command("daraja"))
 async def cmd_level(message: Message, command: CommandObject, bot: Bot):
-    """A'zolik darajasi (tashkiliy model, VI bo'lim). Kuzatuvchi/nomzod/faol — davomatdan avtomatik."""
+    """A'zolik darajasi: nomzod/faol — davomatdan avtomatik; faol, ekspert, mentor, faxriy — qo'lda."""
     parts = (command.args or "").split()
     if len(parts) != 2 or parts[1].lower() not in LEVEL_ALIASES:
         return await message.answer(
-            "Foydalanish: /daraja MLQ-26-001 yetakchi\n"
-            "Darajalar: <b>yetakchi</b> · <b>ekspert</b> (mentor) · <b>faxriy</b> · <b>avto</b> (qo'lda belgilashni olib tashlash)\n"
-            "<i>Kuzatuvchi, nomzod va faol a'zo darajalari davomatdan o'zi hisoblanadi (faol — 2/3 qatnashish).</i>")
+            "Foydalanish: /daraja MLQ-26-001 ekspert\n"
+            "Darajalar: <b>faol</b> · <b>ekspert</b> · <b>mentor</b> · <b>faxriy</b> · <b>avto</b> (qo'lda belgilashni olib tashlash)\n"
+            "<i>Nomzod va faol a'zo darajalari davomatdan o'zi hisoblanadi (faol — 2/3 qatnashish).</i>")
     target, level = parts[0], LEVEL_ALIASES[parts[1].lower()]
     member = await (db.get_member_by_number(target) if target.upper().startswith("MLQ-")
                     else db.get_member(int(target)) if target.isdigit() else asyncio.sleep(0, None))

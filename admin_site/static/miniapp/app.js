@@ -204,7 +204,7 @@ async function renderHome() {
       <button class="ibtn press" id="gear" aria-label="Sozlamalar">${ic("gear")}</button></header>
     <section class="pass press" id="pass" role="button" tabindex="0" aria-label="Reyting">
       <i class="sheen" aria-hidden="true"></i>
-      <div class="pass-top"><span class="pass-chip">MULOQOT · KIUT</span><span class="pass-st">${esc(me.level || "Kuzatuvchi")}${m && m.active ? ` · ${esc(m.number)}` : ""}</span></div>
+      <div class="pass-top"><span class="pass-chip">MULOQOT · KIUT</span><span class="pass-st">${esc(me.level || "Nomzod a'zo")}${m && m.active ? ` · ${esc(m.number)}` : ""}</span></div>
       <div class="pass-main">
         <div class="ring"><svg viewBox="0 0 108 108" aria-hidden="true"><circle class="trk" cx="54" cy="54" r="46"/><circle class="val" cx="54" cy="54" r="46" style="stroke-dasharray:${RING.toFixed(1)};stroke-dashoffset:${(RING * (1 - pct)).toFixed(1)}"/></svg>
           <div class="ring-c"><b><span data-count="${Math.round(pct * 100)}">0</span>%</b><small>davomat</small></div></div>

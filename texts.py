@@ -348,16 +348,16 @@ T: dict[str, tuple[str, str, str, str]] = {
 
     # ================= a'zolik holati =================
     "ms_participant": (
-        "🪪 <b>Mening a'zoligim</b>\n\nDaraja: <b>Kuzatuvchi</b>\nOchiq tadbirlarga qatnasha olasiz.\n"
+        "🪪 <b>Mening a'zoligim</b>\n\nDaraja: <b>Nomzod a'zo</b>\nOchiq tadbirlarga qatnasha olasiz.\n"
         "A'zo bo'lish uchun — «📝 A'zo bo'lish».\n\n⭐ Ball: <b>{points}</b> · Reytingda: {rank}-o'rin\n"
         "📊 Davomat (semestr): {went}/{held}",
-        "🪪 <b>Моё членство</b>\n\nУровень: <b>Наблюдатель</b>\nМожете посещать открытые мероприятия.\n"
+        "🪪 <b>Моё членство</b>\n\nУровень: <b>Кандидат в члены</b>\nМожете посещать открытые мероприятия.\n"
         "Чтобы вступить — «📝 Вступить в клуб».\n\n⭐ Баллы: <b>{points}</b> · Место в рейтинге: {rank}\n"
         "📊 Посещаемость (семестр): {went}/{held}",
-        "🪪 <b>My membership</b>\n\nLevel: <b>Observer</b>\nYou can attend open events.\n"
+        "🪪 <b>My membership</b>\n\nLevel: <b>Candidate member</b>\nYou can attend open events.\n"
         "To join — «📝 Join the club».\n\n⭐ Points: <b>{points}</b> · Rank: #{rank}\n"
         "📊 Attendance (semester): {went}/{held}",
-        "🪪 <b>내 회원정보</b>\n\n등급: <b>참관인</b>\n공개 행사에 참여할 수 있습니다.\n"
+        "🪪 <b>내 회원정보</b>\n\n등급: <b>후보 회원</b>\n공개 행사에 참여할 수 있습니다.\n"
         "가입하려면 «📝 클럽 가입».\n\n⭐ 포인트: <b>{points}</b> · 순위: {rank}위\n"
         "📊 출석 (학기): {went}/{held}"),
     "ms_member": (
@@ -629,7 +629,7 @@ T: dict[str, tuple[str, str, str, str]] = {
     "ab_mission": ("🎯 Maqsad va missiya", "🎯 Цель и миссия", "🎯 Goal & mission", "🎯 목표와 미션"),
     "ab_directions": ("🧭 Yo'nalishlar", "🧭 Направления", "🧭 Activities", "🧭 활동 분야"),
     "ab_modules": ("🌍 Tematik modullar", "🌍 Тематические модули", "🌍 Thematic modules", "🌍 주제별 모듈"),
-    "ab_structure": ("🏛 Boshqaruv", "🏛 Управление", "🏛 Governance", "🏛 운영 구조"),
+    "ab_structure": ("🏛 Tuzilma", "🏛 Структура", "🏛 Structure", "🏛 조직 구조"),
     "ab_leaders": ("👥 Rahbariyat", "👥 Руководство", "👥 Leadership", "👥 운영진"),
     "ab_rhythm": ("🗓 Ish tartibi", "🗓 Ритм работы", "🗓 How we work", "🗓 활동 일정"),
     "ab_links": ("🔗 Ijtimoiy tarmoqlar", "🔗 Соцсети", "🔗 Social media", "🔗 소셜 미디어"),
@@ -730,61 +730,10 @@ T: dict[str, tuple[str, str, str, str]] = {
         "5. <b>기후와 환경</b> — 파리 협정, 아랄해, 물·에너지\n"
         "6. <b>인간 안보</b> — 인권, 보건, 유엔 개혁"),
     "ab_structure_text": (
-        "🏛 <b>Boshqaruv</b> <i>(tashkiliy boshqaruv modeli, 2026)</i>\n\n"
-        "<b>Oliy boshqaruv kengashi</b> — strategiya, nizomlar va rahbariyat ustidan nazorat; kamida har chorakda yig'iladi.\n"
-        "<b>Rahbariyat</b> — Prezident, Birinchi vitse-prezident, Ijrochi direktor, yo'nalish kuratorlari, maslahatchilar.\n"
-        "<b>Markaziy tuzilmalar</b> — Bosh kotibiyat · Tashqi aloqalar va hamkorlik · Monitoring va tahlil · "
-        "Inson resurslari va a'zolik · Tadbirlar va protokol.\n"
-        "<b>Etika va intizom komissiyasi</b> — mustaqil; shikoyat va nizolarni maxfiy ko'rib chiqadi.\n\n"
-        "<b>Olti bo'lim:</b>\n"
-        "1. Xalqaro munosabatlar, diplomatiya va global hamkorlik\n"
-        "2. Yoshlar salohiyati, liderlik va professional rivojlanish\n"
-        "3. Axborot siyosati, media va jamoatchilik bilan aloqalar\n"
-        "4. Huquqiy savodxonlik, inson huquqlari va jamoat siyosati\n"
-        "5. Innovatsion tashabbuslar, tadbirkorlik va ijtimoiy loyihalar\n"
-        "6. Ta'lim, ilmiy-tadqiqot va bilimlarni amaliyotga tatbiq etish\n\n"
-        "<b>A'zolik darajalari:</b> kuzatuvchi → nomzod a'zo → faol a'zo → yetakchi a'zo · ekspert/mentor · faxriy a'zo.",
-        "🏛 <b>Управление</b> <i>(организационная модель, 2026)</i>\n\n"
-        "<b>Высший совет</b> — стратегия, положения и контроль руководства; собирается не реже раза в квартал.\n"
-        "<b>Руководство</b> — Президент, Первый вице-президент, Исполнительный директор, кураторы направлений, советники.\n"
-        "<b>Центральные структуры</b> — Генеральный секретариат · Внешние связи и партнёрство · Мониторинг и анализ · "
-        "Кадры и членство · Мероприятия и протокол.\n"
-        "<b>Комиссия по этике и дисциплине</b> — независимая; конфиденциально рассматривает жалобы и споры.\n\n"
-        "<b>Шесть отделов:</b>\n"
-        "1. Международные отношения, дипломатия и глобальное сотрудничество\n"
-        "2. Потенциал молодёжи, лидерство и профессиональное развитие\n"
-        "3. Информационная политика, медиа и связи с общественностью\n"
-        "4. Правовая грамотность, права человека и публичная политика\n"
-        "5. Инновации, предпринимательство и социальные проекты\n"
-        "6. Образование, исследования и внедрение знаний в практику\n\n"
-        "<b>Уровни членства:</b> наблюдатель → кандидат → активный член → ведущий член · эксперт/ментор · почётный член.",
-        "🏛 <b>Governance</b> <i>(organisational model, 2026)</i>\n\n"
-        "<b>Supreme Board</b> — strategy, regulations and oversight of leadership; meets at least quarterly.\n"
-        "<b>Leadership</b> — President, First Vice-President, Executive Director, area curators, advisers.\n"
-        "<b>Central units</b> — General Secretariat · External Relations & Partnerships · Monitoring & Analysis · "
-        "People & Membership · Events & Protocol.\n"
-        "<b>Ethics & Discipline Commission</b> — independent; handles complaints and disputes confidentially.\n\n"
-        "<b>Six departments:</b>\n"
-        "1. International relations, diplomacy & global cooperation\n"
-        "2. Youth potential, leadership & professional development\n"
-        "3. Information policy, media & public relations\n"
-        "4. Legal literacy, human rights & public policy\n"
-        "5. Innovation, entrepreneurship & social projects\n"
-        "6. Education, research & knowledge into practice\n\n"
-        "<b>Membership levels:</b> observer → candidate → active member → lead member · expert/mentor · honorary member.",
-        "🏛 <b>운영 구조</b> <i>(조직 운영 모델, 2026)</i>\n\n"
-        "<b>최고 운영위원회</b> — 전략, 규정, 운영진 감독; 최소 분기 1회 개최.\n"
-        "<b>운영진</b> — 회장, 제1부회장, 사무총장(집행), 분야 담당, 자문위원.\n"
-        "<b>중앙 조직</b> — 사무국 · 대외협력 · 모니터링·분석 · 인사·회원 · 행사·의전.\n"
-        "<b>윤리·징계위원회</b> — 독립 기구; 신고와 분쟁을 비공개로 처리.\n\n"
-        "<b>6개 부서:</b>\n"
-        "1. 국제관계·외교·글로벌 협력\n"
-        "2. 청년 역량·리더십·전문성 개발\n"
-        "3. 정보 정책·미디어·대외협력\n"
-        "4. 법률 소양·인권·공공정책\n"
-        "5. 혁신·창업·사회 프로젝트\n"
-        "6. 교육·연구·지식의 실천\n\n"
-        "<b>회원 등급:</b> 참관인 → 후보 회원 → 활동 회원 → 리더 회원 · 전문가/멘토 · 명예 회원."),
+        "🏛 <b>Klub tuzilmasi</b>\n\n<b>Olti bo'lim:</b>\n1. Xalqaro munosabatlar, diplomatiya va global hamkorlik bo'limi\n2. Yoshlar salohiyati, liderlik va professional rivojlanish bo'limi\n3. Axborot siyosati, media, jurnalistika va jamoatchilik bilan aloqalar bo'limi\n4. Huquqiy savodxonlik, inson huquqlari va jamoat siyosati bo'limi\n5. Innovatsion tashabbuslar, tadbirkorlik va ijtimoiy loyihalar bo'limi\n6. Ta'lim, ilmiy tadqiqotlar va bilimlarni amaliyotga tatbiq etish bo'limi\n\n<b>Bo'limning tashkiliy tarkibi:</b> bo'lim rahbari · bo'lim koordinatori · loyiha rahbarlari · bo'lim a'zolari va ko'ngillilar.\n<b>Hisobot davriyligi:</b> haftalik, oylik, choraklik, yillik.\n\n<b>A'zolik darajalari</b>\nKengash a'zolari klub a'zolari hisoblanmaydi. Ro'yxatdan o'tganlar — <b>nomzod a'zo</b>. Tadbir tashkil etib, faol ishtirok etgach — <b>faol a'zo</b>. Keyingi bosqichda — <b>ekspert a'zo</b> va <b>mentor a'zo</b>. Ekspert va yuristlar birlashmasi vakillari — <b>faxriy a'zo</b>.\n\n<b>Monitoring sikli:</b> kutilayotgan natija va muddatni belgilash → faoliyat davomida dalillar yig'ish → oraliq baholash va muammolarni aniqlash → zarur bo'lsa muddat yoki resurslarni tuzatish → yakuniy baholash va saboq chiqarish.\n\n<b>Etika va intizom komissiyasi</b> klub ichida xavfsiz, hurmatga asoslangan va adolatli muhitni ta'minlaydi. Kundalik boshqaruvdan alohida faoliyat yuritadi; shikoyat qilayotgan shaxs hamda manfaatdor shaxs rahbarning ta'siridan xoli bo'lishi lozim.\n\n<b>Klubning ichki hujjatlari:</b>\n1. Muloqot klubi ustavi\n2. A'zolik va a'zolarni qabul qilish tartibi\n3. Klub va Klub kengashi to'g'risidagi reglament\n4. Rahbariyat lavozim yo'riqnomalari\n5. Har bir bo'limning alohida nizomi va yillik ish rejasi\n6. Odob-axloq kodeksi va Etika komissiyasi reglamenti\n7. Tadbir va loyihalarni tashkil etish reglamenti\n8. Hisobot shakllari\n9. Media, maxfiylik va shaxsiy ma'lumotlarni himoya qilish siyosati\n10. Mezbon universitet yoki hamkor tashkilotlar bilan kelishuvlar (zarur bo'lsa)",
+        '🏛 <b>Структура клуба</b>\n\n<b>Шесть отделов:</b>\n1. Международные отношения, дипломатия и глобальное сотрудничество\n2. Потенциал молодёжи, лидерство и профессиональное развитие\n3. Информационная политика, медиа, журналистика и связи с общественностью\n4. Правовая грамотность, права человека и публичная политика\n5. Инновационные инициативы, предпринимательство и социальные проекты\n6. Образование, научные исследования и внедрение знаний в практику\n\n<b>Состав отдела:</b> руководитель отдела · координатор отдела · руководители проектов · члены отдела и волонтёры.\n<b>Отчётность:</b> еженедельно, ежемесячно, ежеквартально, ежегодно.\n\n<b>Уровни членства</b>\nЧлены Совета не считаются членами клуба. Зарегистрировавшиеся — <b>кандидаты в члены</b>. После организации мероприятия и активного участия — <b>активный член</b>. Далее — <b>член-эксперт</b> и <b>член-ментор</b>. Представители объединения экспертов и юристов — <b>почётные члены</b>.\n\n<b>Цикл мониторинга:</b> ожидаемый результат и срок → сбор подтверждений в ходе работы → промежуточная оценка и выявление проблем → при необходимости корректировка сроков или ресурсов → итоговая оценка и выводы.\n\n<b>Комиссия по этике и дисциплине</b> обеспечивает в клубе безопасную, уважительную и справедливую среду. Работает отдельно от текущего управления; заявитель и заинтересованное лицо должны быть свободны от влияния руководителя.\n\n<b>Внутренние документы клуба:</b>\n1. Устав клуба «Мулокот»\n2. Порядок членства и приёма в члены\n3. Регламент о клубе и Совете клуба\n4. Должностные инструкции руководства\n5. Положение и годовой план каждого отдела\n6. Кодекс этики и регламент Комиссии по этике\n7. Регламент организации мероприятий и проектов\n8. Формы отчётности\n9. Политика в области медиа, конфиденциальности и защиты персональных данных\n10. Соглашения с принимающим университетом или партнёрами (при необходимости)',
+        "🏛 <b>Club structure</b>\n\n<b>Six departments:</b>\n1. International relations, diplomacy & global cooperation\n2. Youth potential, leadership & professional development\n3. Information policy, media, journalism & public relations\n4. Legal literacy, human rights & public policy\n5. Innovative initiatives, entrepreneurship & social projects\n6. Education, research & putting knowledge into practice\n\n<b>Department structure:</b> head of department · department coordinator · project leads · members & volunteers.\n<b>Reporting:</b> weekly, monthly, quarterly, annually.\n\n<b>Membership levels</b>\nBoard members are not club members. Registered users are <b>candidate members</b>. After organising an event and taking an active part — <b>active member</b>. Next — <b>expert member</b> and <b>mentor member</b>. Representatives of the experts' and lawyers' association — <b>honorary members</b>.\n\n<b>Monitoring cycle:</b> set the expected result and deadline → collect evidence during the work → interim review and problem spotting → adjust deadlines or resources if needed → final review and lessons learned.\n\n<b>Ethics & Discipline Commission</b> keeps the club safe, respectful and fair. It works separately from day-to-day management; the complainant and any interested party must be free from a leader's influence.\n\n<b>Internal documents:</b>\n1. Muloqot Club charter\n2. Membership and admission procedure\n3. Regulations on the Club and the Club Board\n4. Job descriptions for the leadership\n5. Each department's regulations and annual plan\n6. Code of ethics and Ethics Commission regulations\n7. Regulations for organising events and projects\n8. Reporting forms\n9. Media, confidentiality and personal data protection policy\n10. Agreements with the host university or partners (if needed)",
+        '🏛 <b>클럽 조직</b>\n\n<b>6개 부서:</b>\n1. 국제관계·외교·글로벌 협력\n2. 청년 역량·리더십·전문성 개발\n3. 정보 정책·미디어·저널리즘·대외협력\n4. 법률 소양·인권·공공정책\n5. 혁신 이니셔티브·창업·사회 프로젝트\n6. 교육·학술 연구·지식의 실천\n\n<b>부서 구성:</b> 부서장 · 부서 코디네이터 · 프로젝트 리더 · 부서원 및 자원봉사자.\n<b>보고 주기:</b> 주간, 월간, 분기, 연간.\n\n<b>회원 등급</b>\n운영위원은 클럽 회원으로 보지 않습니다. 등록한 사람은 <b>후보 회원</b>입니다. 행사를 기획하고 적극 참여하면 <b>활동 회원</b>, 다음 단계는 <b>전문가 회원</b>과 <b>멘토 회원</b>입니다. 전문가·법률가 협회 대표는 <b>명예 회원</b>입니다.\n\n<b>모니터링 주기:</b> 기대 결과와 기한 설정 → 활동 중 근거 수집 → 중간 평가와 문제 파악 → 필요 시 기한·자원 조정 → 최종 평가와 교훈 도출.\n\n<b>윤리·징계위원회</b>는 안전하고 존중하며 공정한 환경을 보장합니다. 일상 운영과 별도로 활동하며, 신고인과 이해관계인은 리더의 영향에서 자유로워야 합니다.\n\n<b>내부 문서:</b>\n1. 무로코트 클럽 정관\n2. 회원 자격 및 가입 절차\n3. 클럽 및 클럽 운영위원회 규정\n4. 운영진 직무 지침\n5. 부서별 규정 및 연간 계획\n6. 윤리 강령 및 윤리위원회 규정\n7. 행사·프로젝트 운영 규정\n8. 보고 양식\n9. 미디어·비밀유지·개인정보 보호 정책\n10. 주최 대학 또는 협력 기관과의 협약 (필요 시)'),
     "ab_leaders_text": (
         "👥 <b>Rahbariyat</b>\n\n<b>Kengash raisi</b> — Usarov I. I. (tashabbuskor)\n"
         "<b>Kengash kotibi</b> — Isroilova M. E.\n<b>Kengash ijrochisi</b> — Irisbayev O. E.\n"
@@ -850,26 +799,32 @@ OPTIONS: dict[str, dict[str, tuple[str, str, str, str]]] = {
     },
     # 6 ta asosiy bo'lim — «MULOQOT tashkiliy boshqaruv modeli» (2026) bo'yicha
     "section": {
-        "intl": ("Xalqaro munosabatlar va diplomatiya", "Международные отношения и дипломатия",
-                 "International relations & diplomacy", "국제관계·외교"),
-        "youth": ("Yoshlar salohiyati va liderlik", "Потенциал молодёжи и лидерство", "Youth potential & leadership",
-                  "청년 역량·리더십"),
-        "media": ("Media va jamoatchilik bilan aloqalar", "Медиа и связи с общественностью", "Media & public relations",
-                  "미디어·대외협력"),
-        "law": ("Huquqiy savodxonlik va inson huquqlari", "Правовая грамотность и права человека",
-                "Legal literacy & human rights", "법률 소양·인권"),
-        "innov": ("Innovatsiya va ijtimoiy loyihalar", "Инновации и социальные проекты", "Innovation & social projects",
-                  "혁신·사회 프로젝트"),
-        "research": ("Ta'lim va ilmiy-tadqiqot", "Образование и исследования", "Education & research", "교육·연구"),
+        "intl": ("Xalqaro munosabatlar, diplomatiya va global hamkorlik",
+                 "Международные отношения, дипломатия и глобальное сотрудничество",
+                 "International relations, diplomacy & global cooperation", "국제관계·외교·글로벌 협력"),
+        "youth": ("Yoshlar salohiyati, liderlik va professional rivojlanish",
+                  "Потенциал молодёжи, лидерство и профессиональное развитие",
+                  "Youth potential, leadership & professional development", "청년 역량·리더십·전문성 개발"),
+        "media": ("Axborot siyosati, media, jurnalistika va jamoatchilik bilan aloqalar",
+                  "Информационная политика, медиа, журналистика и связи с общественностью",
+                  "Information policy, media, journalism & public relations", "정보 정책·미디어·저널리즘·대외협력"),
+        "law": ("Huquqiy savodxonlik, inson huquqlari va jamoat siyosati",
+                "Правовая грамотность, права человека и публичная политика",
+                "Legal literacy, human rights & public policy", "법률 소양·인권·공공정책"),
+        "innov": ("Innovatsion tashabbuslar, tadbirkorlik va ijtimoiy loyihalar",
+                  "Инновационные инициативы, предпринимательство и социальные проекты",
+                  "Innovative initiatives, entrepreneurship & social projects", "혁신 이니셔티브·창업·사회 프로젝트"),
+        "research": ("Ta'lim, ilmiy tadqiqotlar va bilimlarni amaliyotga tatbiq etish",
+                     "Образование, научные исследования и внедрение знаний в практику",
+                     "Education, research & putting knowledge into practice", "교육·학술 연구·지식의 실천"),
         "none": ("Hozircha faqat qatnashaman", "Пока просто участвую", "Just participating for now", "우선 참여만"),
     },
     # a'zolik darajalari (modelning VI bo'limi)
     "level": {
-        "observer": ("Kuzatuvchi", "Наблюдатель", "Observer", "참관인"),
         "candidate": ("Nomzod a'zo", "Кандидат в члены", "Candidate member", "후보 회원"),
         "active": ("Faol a'zo", "Активный член", "Active member", "활동 회원"),
-        "leader": ("Yetakchi a'zo", "Ведущий член", "Lead member", "리더 회원"),
-        "expert": ("Ekspert / mentor", "Эксперт / ментор", "Expert / mentor", "전문가·멘토"),
+        "expert": ("Ekspert a'zo", "Член-эксперт", "Expert member", "전문가 회원"),
+        "mentor": ("Mentor a'zo", "Член-ментор", "Mentor member", "멘토 회원"),
         "honorary": ("Faxriy a'zo", "Почётный член", "Honorary member", "명예 회원"),
     },
     "directions": {
@@ -943,16 +898,21 @@ LEGACY_OPTIONS: dict[str, dict[str, tuple[str, str, str, str]]] = {
         "partners": ("Hamkorlik", "Партнёрство", "Partnerships", "협력"),
         "events": ("Tadbirlar", "Мероприятия", "Events", "행사"),
     },
+    # eski darajalar (2026-11-29 gacha) — bazada qolgan bo'lsa ko'rinishi uchun
+    "level": {
+        "observer": ("Nomzod a'zo", "Кандидат в члены", "Candidate member", "후보 회원"),
+        "leader": ("Faol a'zo", "Активный член", "Active member", "활동 회원"),
+    },
 }
 
 # Qo'lda beriladigan darajalar (admin /daraja buyrug'i bilan); qolganlari davomatdan hisoblanadi
-MANUAL_LEVELS = ("leader", "expert", "honorary")
+MANUAL_LEVELS = ("active", "expert", "mentor", "honorary")
 
 
 def member_level(member, went: int, held: int) -> str:
-    """Kuzatuvchi → Nomzod → Faol (2/3 qatnashish) → Yetakchi / Ekspert / Faxriy (admin belgilaydi)."""
+    """Nomzod (ro'yxatdan o'tgan) → Faol (2/3 qatnashish yoki admin) → Ekspert / Mentor / Faxriy (admin)."""
     if not member or member["status"] != "active":
-        return "observer"
+        return "candidate"
     manual = member.get("level") if hasattr(member, "get") else None
     if manual in MANUAL_LEVELS:
         return manual
