@@ -199,10 +199,38 @@ T: dict[str, tuple[str, str, str, str]] = {
                  "🔗 Instagram or LinkedIn (optional):", "🔗 Instagram 또는 LinkedIn (선택):"),
     "q_edu_lang": ("🗣 <b>2. O'quv ma'lumotlari</b>\nTa'lim tilingiz:", "🗣 <b>2. Учёба</b>\nЯзык обучения:",
                    "🗣 <b>2. Studies</b>\nLanguage of instruction:", "🗣 <b>2. 학업 정보</b>\n수업 언어:"),
-    "q_section": ("🧩 <b>3. Qiziqishlar</b>\nQaysi bo'limda ishlashni xohlaysiz?",
-                  "🧩 <b>3. Интересы</b>\nВ каком отделе хотите работать?",
-                  "🧩 <b>3. Interests</b>\nWhich section would you like to work in?",
-                  "🧩 <b>3. 관심 분야</b>\n어느 부서에서 활동하고 싶나요?"),
+    "q_section": ("🧩 <b>3. Qiziqishlar</b>\nQaysi bo'limda ishlashni xohlaysiz?\n\n"
+                  "🌍 <b>Xalqaro munosabatlar</b> — diplomatiya, Model UN, muzokara, xalqaro aloqalar\n"
+                  "🚀 <b>Yoshlar va liderlik</b> — liderlik, notiqlik, mentorlik, karyera, ko'ngillilik\n"
+                  "📰 <b>Media va jurnalistika</b> — yangilik, maqola, podkast, video, PR\n"
+                  "⚖️ <b>Huquq va inson huquqlari</b> — huquqiy savodxonlik, moot court, siyosat tahlili\n"
+                  "💡 <b>Innovatsiya va loyihalar</b> — startap, ijtimoiy loyiha, grant, tadbirkorlik\n"
+                  "🎓 <b>Ta'lim va tadqiqot</b> — tadqiqot, ilmiy maqola, seminar, akademik yozuv\n\n"
+                  "<i>Batafsil: «ℹ️ Klub haqida» → «🧩 Bo'limlar»</i>",
+                  "🧩 <b>3. Интересы</b>\nВ каком отделе хотите работать?\n\n"
+                  "🌍 <b>Международные отношения</b> — дипломатия, Model UN, переговоры, международные связи\n"
+                  "🚀 <b>Молодёжь и лидерство</b> — лидерство, ораторство, менторство, карьера, волонтёрство\n"
+                  "📰 <b>Медиа и журналистика</b> — новости, статьи, подкасты, видео, PR\n"
+                  "⚖️ <b>Право и права человека</b> — правовая грамотность, moot court, анализ политики\n"
+                  "💡 <b>Инновации и проекты</b> — стартапы, социальные проекты, гранты, предпринимательство\n"
+                  "🎓 <b>Образование и наука</b> — исследования, научные статьи, семинары, академическое письмо\n\n"
+                  "<i>Подробнее: «ℹ️ О клубе» → «🧩 Отделы»</i>",
+                  "🧩 <b>3. Interests</b>\nWhich department would you like to work in?\n\n"
+                  "🌍 <b>International relations</b> — diplomacy, Model UN, negotiation, global ties\n"
+                  "🚀 <b>Youth & leadership</b> — leadership, public speaking, mentoring, careers, volunteering\n"
+                  "📰 <b>Media & journalism</b> — news, articles, podcasts, video, PR\n"
+                  "⚖️ <b>Law & human rights</b> — legal literacy, moot court, policy analysis\n"
+                  "💡 <b>Innovation & projects</b> — startups, social projects, grants, entrepreneurship\n"
+                  "🎓 <b>Education & research</b> — research, papers, seminars, academic writing\n\n"
+                  "<i>More: «ℹ️ About the club» → «🧩 Departments»</i>",
+                  "🧩 <b>3. 관심 분야</b>\n어느 부서에서 활동하고 싶나요?\n\n"
+                  "🌍 <b>국제관계</b> — 외교, 모의유엔, 협상, 국제 교류\n"
+                  "🚀 <b>청년·리더십</b> — 리더십, 스피치, 멘토링, 커리어, 자원봉사\n"
+                  "📰 <b>미디어·저널리즘</b> — 뉴스, 기사, 팟캐스트, 영상, PR\n"
+                  "⚖️ <b>법률·인권</b> — 법률 소양, 모의재판, 정책 분석\n"
+                  "💡 <b>혁신·프로젝트</b> — 스타트업, 사회 프로젝트, 보조금, 창업\n"
+                  "🎓 <b>교육·연구</b> — 연구, 논문, 세미나, 학술 글쓰기\n\n"
+                  "<i>자세히: «ℹ️ 클럽 소개» → «🧩 부서»</i>"),
     "q_directions": ("🧭 Qaysi yo'nalish sizga eng qiziq? (faqat bittasini tanlang)",
                      "🧭 Какое направление вам интереснее всего? (выберите одно)",
                      "🧭 Which activity interests you most? (choose one)",
@@ -632,6 +660,11 @@ T: dict[str, tuple[str, str, str, str]] = {
     "ab_structure": ("🏛 Tuzilma", "🏛 Структура", "🏛 Structure", "🏛 조직 구조"),
     "ab_leaders": ("👥 Rahbariyat", "👥 Руководство", "👥 Leadership", "👥 운영진"),
     "ab_rhythm": ("🗓 Ish tartibi", "🗓 Ритм работы", "🗓 How we work", "🗓 활동 일정"),
+    "ab_sections": ("🧩 Bo'limlar", "🧩 Отделы", "🧩 Departments", "🧩 부서"),
+    "sections_pick": ("🧩 <b>Klubning 6 ta bo'limi</b>\nBo'limni tanlang — maqsadi, vazifalari va tarkibi ochiladi:",
+                      "🧩 <b>6 отделов клуба</b>\nВыберите отдел — откроются цели, задачи и состав:",
+                      "🧩 <b>The club's 6 departments</b>\nPick one to see its goal, tasks and team:",
+                      "🧩 <b>클럽의 6개 부서</b>\n부서를 선택하면 목표·업무·구성이 표시됩니다:"),
     "ab_links": ("🔗 Ijtimoiy tarmoqlar", "🔗 Соцсети", "🔗 Social media", "🔗 소셜 미디어"),
     "ab_mission_text": (
         "🎯 <b>Bosh maqsad</b>\nKIUT talabalarini xalqaro masalalar atrofida birlashtirib, darsda olingan bilimni "
@@ -904,6 +937,277 @@ LEGACY_OPTIONS: dict[str, dict[str, tuple[str, str, str, str]]] = {
         "leader": ("Faol a'zo", "Активный член", "Active member", "활동 회원"),
     },
 }
+
+# Bo'limlarning tugmadagi qisqa nomlari (to'liq nomi OPTIONS["section"] da)
+SECTION_SHORT: dict[str, tuple[str, str, str, str]] = {
+    "intl": ("🌍 Xalqaro munosabatlar", "🌍 Международные отношения", "🌍 International relations", "🌍 국제관계·외교"),
+    "youth": ("🚀 Yoshlar va liderlik", "🚀 Молодёжь и лидерство", "🚀 Youth & leadership", "🚀 청년·리더십"),
+    "media": ("📰 Media va jurnalistika", "📰 Медиа и журналистика", "📰 Media & journalism", "📰 미디어·저널리즘"),
+    "law": ("⚖️ Huquq va inson huquqlari", "⚖️ Право и права человека", "⚖️ Law & human rights", "⚖️ 법률·인권"),
+    "innov": ("💡 Innovatsiya va loyihalar", "💡 Инновации и проекты", "💡 Innovation & projects", "💡 혁신·프로젝트"),
+    "research": ("🎓 Ta'lim va tadqiqot", "🎓 Образование и наука", "🎓 Education & research", "🎓 교육·연구"),
+    "none": ("🙂 Hozircha faqat qatnashaman", "🙂 Пока просто участвую", "🙂 Just participating for now", "🙂 우선 참여만"),
+}
+
+# Har bir bo'lim: maqsadi, asosiy vazifalari, ichki tarkibi (Islom — «Tashkiliy boshqaruv modeli», 2026)
+SECTION_INFO: dict[str, tuple[str, str, str, str]] = {
+    "intl": (
+        "🌍 <b>Xalqaro munosabatlar, diplomatiya va global hamkorlik bo'limi</b>\n\n"
+        "🎯 <b>Maqsadi:</b> xalqaro muloqot madaniyatini rivojlantirish, diplomatik bilimlarni amaliy ko'nikmaga "
+        "aylantirish va klubning xalqaro hamkorlik tarmog'ini kengaytirish.\n\n"
+        "📌 <b>Asosiy vazifalari:</b>\n"
+        "• diplomatik muzokara, protokol, xalqaro huquq va tashqi siyosat bo'yicha amaliy mashg'ulotlar;\n"
+        "• Model UN, simulyatsiya, debat, muzokara va xalqaro forumlar;\n"
+        "• xorijiy universitetlar, elchixonalar, xalqaro tashkilotlar va ekspertlar bilan aloqalar;\n"
+        "• xalqaro grant, almashinuv va tanlovlarga nomzodlarni tayyorlash;\n"
+        "• xalqaro mavzularda tahliliy sharhlar.\n\n"
+        "👥 <b>Tarkibi:</b> xalqaro aloqalar · diplomatik dasturlar · muzokara va simulyatsiyalar · "
+        "mintaqaviy hamkorlik koordinatorlari.",
+        "🌍 <b>Отдел международных отношений, дипломатии и глобального сотрудничества</b>\n\n"
+        "🎯 <b>Цель:</b> развивать культуру международного диалога, превращать дипломатические знания в практические "
+        "навыки и расширять международные связи клуба.\n\n"
+        "📌 <b>Задачи:</b>\n"
+        "• практикумы по переговорам, протоколу, международному праву и внешней политике;\n"
+        "• Model UN, симуляции, дебаты и международные форумы;\n"
+        "• связи с зарубежными вузами, посольствами, международными организациями и экспертами;\n"
+        "• подготовка кандидатов к грантам, обменам и конкурсам;\n"
+        "• аналитические обзоры по международной тематике.\n\n"
+        "👥 <b>Состав:</b> координаторы международных связей · дипломатических программ · переговоров и симуляций · "
+        "регионального сотрудничества.",
+        "🌍 <b>International Relations, Diplomacy & Global Cooperation</b>\n\n"
+        "🎯 <b>Goal:</b> grow a culture of international dialogue, turn diplomatic knowledge into practical skills "
+        "and widen the club's international network.\n\n"
+        "📌 <b>Main tasks:</b>\n"
+        "• hands-on sessions on negotiation, protocol, international law and foreign policy;\n"
+        "• Model UN, simulations, debates and international forums;\n"
+        "• ties with foreign universities, embassies, international organisations and experts;\n"
+        "• preparing candidates for grants, exchanges and competitions;\n"
+        "• short analytical briefs on international topics.\n\n"
+        "👥 <b>Team:</b> coordinators for international relations · diplomatic programmes · negotiation & simulations · "
+        "regional cooperation.",
+        "🌍 <b>국제관계·외교·글로벌 협력부</b>\n\n"
+        "🎯 <b>목표:</b> 국제 대화 문화를 키우고 외교 지식을 실무 역량으로 바꾸며 클럽의 국제 네트워크를 넓힙니다.\n\n"
+        "📌 <b>주요 업무:</b>\n"
+        "• 협상·의전·국제법·외교정책 실습;\n• 모의유엔, 시뮬레이션, 토론, 국제 포럼;\n"
+        "• 해외 대학·대사관·국제기구·전문가와의 교류;\n• 보조금·교환·대회 지원자 준비;\n• 국제 이슈 분석 브리프.\n\n"
+        "👥 <b>구성:</b> 국제교류 · 외교 프로그램 · 협상·시뮬레이션 · 지역 협력 코디네이터."),
+    "youth": (
+        "🚀 <b>Yoshlar salohiyati, liderlik va professional rivojlanish bo'limi</b>\n\n"
+        "🎯 <b>Maqsadi:</b> shaxsiy, ijtimoiy va kasbiy salohiyatni ochish, mas'uliyatli yetakchilik va amaliy "
+        "faoliyatga tayyorlash.\n\n"
+        "📌 <b>Asosiy vazifalari:</b>\n"
+        "• liderlik, jamoa boshqaruvi, notiqlik, muzokara, tanqidiy fikrlash va vaqtni boshqarish dasturlari;\n"
+        "• mentorlik, karyera yo'naltirish va professional uchrashuvlar;\n"
+        "• ko'ngillilik, ijtimoiy mas'uliyat va fuqarolik faolligi tashabbuslari;\n"
+        "• kompetensiyalarni baholash va individual rivojlanish yo'llarini tavsiya etish;\n"
+        "• amaliyot, stajirovka va ish beruvchilar bilan tanishuv imkoniyatlari.\n\n"
+        "👥 <b>Tarkibi:</b> liderlik dasturlari · notiqlik va kommunikatsiya · mentorlik va karyera · "
+        "ko'ngillilar bilan ishlash koordinatorlari.",
+        "🚀 <b>Отдел потенциала молодёжи, лидерства и профессионального развития</b>\n\n"
+        "🎯 <b>Цель:</b> раскрывать личный, социальный и профессиональный потенциал, готовить к ответственному "
+        "лидерству и практической работе.\n\n"
+        "📌 <b>Задачи:</b>\n"
+        "• программы по лидерству, управлению командой, ораторству, переговорам, критическому мышлению и тайм-менеджменту;\n"
+        "• менторство, профориентация и профессиональные встречи;\n"
+        "• волонтёрство, социальная ответственность и гражданская активность;\n"
+        "• оценка компетенций и индивидуальные планы развития;\n"
+        "• практика, стажировки и знакомство с работодателями.\n\n"
+        "👥 <b>Состав:</b> координаторы лидерских программ · ораторства и коммуникации · менторства и карьеры · "
+        "работы с волонтёрами.",
+        "🚀 <b>Youth Potential, Leadership & Professional Development</b>\n\n"
+        "🎯 <b>Goal:</b> unlock personal, social and professional potential and prepare people for responsible "
+        "leadership and practical work.\n\n"
+        "📌 <b>Main tasks:</b>\n"
+        "• programmes on leadership, team management, public speaking, negotiation, critical thinking and time management;\n"
+        "• mentoring, career guidance and professional meetups;\n"
+        "• volunteering, social responsibility and civic engagement;\n"
+        "• competency assessment and individual development paths;\n"
+        "• internships and meetings with employers.\n\n"
+        "👥 <b>Team:</b> coordinators for leadership programmes · public speaking & communication · mentoring & careers · "
+        "volunteers.",
+        "🚀 <b>청년 역량·리더십·전문성 개발부</b>\n\n"
+        "🎯 <b>목표:</b> 개인적·사회적·직업적 역량을 키우고 책임 있는 리더십과 실무를 준비시킵니다.\n\n"
+        "📌 <b>주요 업무:</b>\n"
+        "• 리더십·팀 관리·스피치·협상·비판적 사고·시간 관리 프로그램;\n• 멘토링, 진로 지도, 전문가 만남;\n"
+        "• 자원봉사·사회적 책임·시민 활동;\n• 역량 평가와 개인별 성장 경로 제안;\n• 인턴십과 기업 연계.\n\n"
+        "👥 <b>구성:</b> 리더십 프로그램 · 스피치·커뮤니케이션 · 멘토링·커리어 · 자원봉사 코디네이터."),
+    "media": (
+        "📰 <b>Axborot siyosati, media, jurnalistika va jamoatchilik bilan aloqalar bo'limi</b>\n\n"
+        "🎯 <b>Maqsadi:</b> klub faoliyati haqida ishonchli va sifatli axborot tarqatish, jamoatchilik bilan ochiq "
+        "muloqot o'rnatish va media savodxonlikni rivojlantirish.\n\n"
+        "📌 <b>Asosiy vazifalari:</b>\n"
+        "• axborot siyosati, tahririy standartlar va kommunikatsiya rejasi;\n"
+        "• yangilik, intervyu, maqola, podkast, reportaj, video va tahliliy kontent;\n"
+        "• jurnalistika, media savodxonlik va faktcheking bo'yicha mashg'ulotlar;\n"
+        "• rasmiy sahifalar, matbuot bilan aloqa va yagona uslub;\n"
+        "• mualliflik huquqi, shaxsiy ma'lumotlar va rozilik talablariga rioya.\n\n"
+        "👥 <b>Tarkibi:</b> bosh muharrir · jurnalistika va tahrir · raqamli kontent · "
+        "jamoatchilik bilan aloqalar koordinatorlari.",
+        "📰 <b>Отдел информационной политики, медиа, журналистики и связей с общественностью</b>\n\n"
+        "🎯 <b>Цель:</b> распространять достоверную и качественную информацию о клубе, вести открытый диалог с "
+        "обществом и развивать медиаграмотность.\n\n"
+        "📌 <b>Задачи:</b>\n"
+        "• информационная политика, редакционные стандарты и план коммуникаций;\n"
+        "• новости, интервью, статьи, подкасты, репортажи, видео и аналитика;\n"
+        "• занятия по журналистике, медиаграмотности и фактчекингу;\n"
+        "• официальные страницы, работа с прессой и единый стиль;\n"
+        "• соблюдение авторских прав, защиты персональных данных и согласия.\n\n"
+        "👥 <b>Состав:</b> главный редактор · координаторы журналистики и редактуры · цифрового контента · "
+        "связей с общественностью.",
+        "📰 <b>Information Policy, Media, Journalism & Public Relations</b>\n\n"
+        "🎯 <b>Goal:</b> share reliable, high-quality information about the club, keep an open dialogue with the "
+        "public and build media literacy.\n\n"
+        "📌 <b>Main tasks:</b>\n"
+        "• information policy, editorial standards and a communication plan;\n"
+        "• news, interviews, articles, podcasts, reports, video and analysis;\n"
+        "• sessions on journalism, media literacy and fact-checking;\n"
+        "• official pages, press relations and a consistent style;\n"
+        "• respecting copyright, personal data and consent.\n\n"
+        "👥 <b>Team:</b> editor-in-chief · coordinators for journalism & editing · digital content · public relations.",
+        "📰 <b>정보 정책·미디어·저널리즘·대외협력부</b>\n\n"
+        "🎯 <b>목표:</b> 클럽 활동에 대한 신뢰할 수 있는 정보를 알리고 대중과 열린 소통을 하며 미디어 리터러시를 키웁니다.\n\n"
+        "📌 <b>주요 업무:</b>\n"
+        "• 정보 정책, 편집 기준, 커뮤니케이션 계획;\n• 뉴스·인터뷰·기사·팟캐스트·영상·분석 콘텐츠;\n"
+        "• 저널리즘·미디어 리터러시·팩트체크 교육;\n• 공식 채널 운영과 언론 대응;\n• 저작권·개인정보·동의 준수.\n\n"
+        "👥 <b>구성:</b> 편집장 · 저널리즘·편집 · 디지털 콘텐츠 · 대외협력 코디네이터."),
+    "law": (
+        "⚖️ <b>Huquqiy savodxonlik, inson huquqlari va jamoat siyosati bo'limi</b>\n\n"
+        "🎯 <b>Maqsadi:</b> huquqiy bilimlarni kundalik hayot va jamoat boshqaruvi bilan bog'lash, qonuniylik, inson "
+        "huquqlari va mas'uliyatli fuqarolik madaniyatini rivojlantirish.\n\n"
+        "📌 <b>Asosiy vazifalari:</b>\n"
+        "• huquqiy savodxonlik bo'yicha ochiq ma'ruzalar, klinikalar va treninglar;\n"
+        "• qonunchilik, davlat siyosati, inson huquqlari va islohotlarni tahlil qilish;\n"
+        "• talabalar va jamoatchilikni huquqiy maslahatga yo'naltirish (yuridik xizmat o'rnini bosmagan holda);\n"
+        "• qonun loyihalari va ijtimoiy muammolar bo'yicha tahliliy takliflar;\n"
+        "• huquqiy debat, moot court, parlament simulyatsiyasi va jamoatchilik muhokamalari.\n\n"
+        "👥 <b>Tarkibi:</b> huquqiy ta'lim · qonunchilik va siyosiy tahlil · inson huquqlari · "
+        "huquqiy loyihalar koordinatorlari.",
+        "⚖️ <b>Отдел правовой грамотности, прав человека и публичной политики</b>\n\n"
+        "🎯 <b>Цель:</b> связывать правовые знания с повседневной жизнью и общественным управлением, развивать культуру "
+        "законности, прав человека и ответственного гражданства.\n\n"
+        "📌 <b>Задачи:</b>\n"
+        "• открытые лекции, клиники и тренинги по правовой грамотности;\n"
+        "• анализ законодательства, госполитики, прав человека и реформ;\n"
+        "• направление студентов и граждан к правовой помощи (не заменяя юридические услуги);\n"
+        "• аналитические предложения по законопроектам и социальным проблемам;\n"
+        "• правовые дебаты, moot court, парламентские симуляции и общественные обсуждения.\n\n"
+        "👥 <b>Состав:</b> координаторы правового просвещения · законодательного и политического анализа · "
+        "прав человека · правовых проектов.",
+        "⚖️ <b>Legal Literacy, Human Rights & Public Policy</b>\n\n"
+        "🎯 <b>Goal:</b> connect legal knowledge with daily life and public governance and build a culture of "
+        "legality, human rights and responsible citizenship.\n\n"
+        "📌 <b>Main tasks:</b>\n"
+        "• open lectures, clinics and trainings on legal literacy;\n"
+        "• analysis of legislation, public policy, human rights and reforms;\n"
+        "• referring students and the public to legal help (not replacing professional legal services);\n"
+        "• analytical proposals on draft laws and social problems;\n"
+        "• legal debates, moot court, parliamentary simulations and public discussions.\n\n"
+        "👥 <b>Team:</b> coordinators for legal education · legislative & policy analysis · human rights · legal projects.",
+        "⚖️ <b>법률 소양·인권·공공정책부</b>\n\n"
+        "🎯 <b>목표:</b> 법률 지식을 일상과 공공 거버넌스에 연결하고 법치·인권·책임 있는 시민 문화를 키웁니다.\n\n"
+        "📌 <b>주요 업무:</b>\n"
+        "• 법률 소양 공개 강연·클리닉·트레이닝;\n• 법률·공공정책·인권·개혁 분석;\n"
+        "• 학생과 시민을 법률 지원으로 안내(전문 법률 서비스 대체 아님);\n• 법안과 사회 문제에 대한 분석 제안;\n"
+        "• 법률 토론, 모의재판, 의회 시뮬레이션, 공개 토론.\n\n"
+        "👥 <b>구성:</b> 법률 교육 · 입법·정책 분석 · 인권 · 법률 프로젝트 코디네이터."),
+    "innov": (
+        "💡 <b>Innovatsion tashabbuslar, tadbirkorlik va ijtimoiy loyihalar bo'limi</b>\n\n"
+        "🎯 <b>Maqsadi:</b> jamiyatdagi muammolarni aniqlash, amaliy yechimlar ishlab chiqish va g'oyalarni barqaror, "
+        "o'lchanadigan loyihalarga aylantirish.\n\n"
+        "📌 <b>Asosiy vazifalari:</b>\n"
+        "• ijtimoiy, ta'limiy va iqtisodiy muammolar bo'yicha loyiha g'oyalarini yig'ish va saralash;\n"
+        "• startap, ijtimoiy tadbirkorlik, loyiha boshqaruvi va dizayn fikrlash dasturlari;\n"
+        "• grant arizasi, loyiha konsepsiyasi va biznes-reja tayyorlashda ko'mak;\n"
+        "• universitetlar, biznes, davlat va fuqarolik jamiyati bilan qo'shma loyihalar;\n"
+        "• pilot loyihalarni sinash, natijani o'lchash va muvaffaqiyatlisini kengaytirish.\n\n"
+        "👥 <b>Tarkibi:</b> loyiha portfeli · tadbirkorlik va startap · grantlar va resurslar · "
+        "ijtimoiy ta'sir koordinatorlari.",
+        "💡 <b>Отдел инновационных инициатив, предпринимательства и социальных проектов</b>\n\n"
+        "🎯 <b>Цель:</b> выявлять общественные проблемы, разрабатывать практические решения и превращать идеи в "
+        "устойчивые, измеримые проекты.\n\n"
+        "📌 <b>Задачи:</b>\n"
+        "• сбор и отбор проектных идей по социальным, образовательным и экономическим проблемам;\n"
+        "• программы по стартапам, социальному предпринимательству, управлению проектами и дизайн-мышлению;\n"
+        "• помощь с грантовыми заявками, концепциями и бизнес-планами;\n"
+        "• совместные проекты с вузами, бизнесом, государством и гражданским обществом;\n"
+        "• пилотирование, измерение результатов и масштабирование успешных инициатив.\n\n"
+        "👥 <b>Состав:</b> координаторы проектного портфеля · предпринимательства и стартапов · грантов и ресурсов · "
+        "социального влияния.",
+        "💡 <b>Innovative Initiatives, Entrepreneurship & Social Projects</b>\n\n"
+        "🎯 <b>Goal:</b> spot problems in society, design practical solutions and turn ideas into sustainable, "
+        "measurable projects.\n\n"
+        "📌 <b>Main tasks:</b>\n"
+        "• collecting and shortlisting project ideas on social, educational and economic problems;\n"
+        "• programmes on startups, social entrepreneurship, project management and design thinking;\n"
+        "• help with grant applications, project concepts and business plans;\n"
+        "• joint projects with universities, business, government and civil society;\n"
+        "• piloting, measuring results and scaling what works.\n\n"
+        "👥 <b>Team:</b> coordinators for the project portfolio · entrepreneurship & startups · grants & resources · "
+        "social impact.",
+        "💡 <b>혁신 이니셔티브·창업·사회 프로젝트부</b>\n\n"
+        "🎯 <b>목표:</b> 사회 문제를 찾아 실용적인 해법을 만들고 아이디어를 지속 가능하고 측정 가능한 프로젝트로 만듭니다.\n\n"
+        "📌 <b>주요 업무:</b>\n"
+        "• 사회·교육·경제 문제에 대한 프로젝트 아이디어 수집과 선정;\n• 스타트업·사회적 기업·프로젝트 관리·디자인 씽킹 프로그램;\n"
+        "• 보조금 신청서·프로젝트 기획·사업계획서 지원;\n• 대학·기업·정부·시민사회와의 공동 프로젝트;\n"
+        "• 파일럿 테스트, 성과 측정, 성공 사례 확대.\n\n"
+        "👥 <b>구성:</b> 프로젝트 포트폴리오 · 창업·스타트업 · 보조금·자원 · 사회적 임팩트 코디네이터."),
+    "research": (
+        "🎓 <b>Ta'lim, ilmiy tadqiqotlar va bilimlarni amaliyotga tatbiq etish bo'limi</b>\n\n"
+        "🎯 <b>Maqsadi:</b> ilmiy va akademik bilimlarni amaliy qarorlar, tadqiqotlar va professional mahsulotlarga "
+        "aylantirish, bilim almashinuvi madaniyatini kuchaytirish.\n\n"
+        "📌 <b>Asosiy vazifalari:</b>\n"
+        "• tadqiqot metodologiyasi, akademik yozuv, ma'lumot tahlili va manbalar bilan ishlash treninglari;\n"
+        "• ilmiy maqola, policy brief, tahliliy hisobot va so'rovnomalar tayyorlash;\n"
+        "• universitetlar, ilmiy markazlar va ekspertlar bilan tadqiqot hamkorligi;\n"
+        "• ilmiy seminar, ochiq ma'ruza, kitob muhokamasi va bilim almashish klublari;\n"
+        "• akademik halollik va tadqiqot etikasini targ'ib qilish.\n\n"
+        "👥 <b>Tarkibi:</b> tadqiqotlar · akademik dasturlar · nashrlar va ilmiy tahrir · "
+        "metodologiya va baholash koordinatorlari.",
+        "🎓 <b>Отдел образования, научных исследований и внедрения знаний в практику</b>\n\n"
+        "🎯 <b>Цель:</b> превращать научные и академические знания в практические решения, исследования и "
+        "профессиональные продукты, укреплять культуру обмена знаниями.\n\n"
+        "📌 <b>Задачи:</b>\n"
+        "• тренинги по методологии исследований, академическому письму, анализу данных и работе с источниками;\n"
+        "• научные статьи, policy brief, аналитические отчёты и опросы;\n"
+        "• исследовательское сотрудничество с вузами, научными центрами и экспертами;\n"
+        "• научные семинары, открытые лекции, обсуждения книг и клубы обмена знаниями;\n"
+        "• продвижение академической честности и этики исследований.\n\n"
+        "👥 <b>Состав:</b> координаторы исследований · академических программ · публикаций и научной редактуры · "
+        "методологии и оценки.",
+        "🎓 <b>Education, Research & Putting Knowledge into Practice</b>\n\n"
+        "🎯 <b>Goal:</b> turn scientific and academic knowledge into practical decisions, research and professional "
+        "outputs, and strengthen a culture of knowledge sharing.\n\n"
+        "📌 <b>Main tasks:</b>\n"
+        "• trainings on research methods, academic writing, data analysis and working with sources;\n"
+        "• papers, policy briefs, analytical reports and surveys;\n"
+        "• research partnerships with universities, research centres and experts;\n"
+        "• seminars, open lectures, book discussions and knowledge-sharing clubs;\n"
+        "• promoting academic integrity and research ethics.\n\n"
+        "👥 <b>Team:</b> coordinators for research · academic programmes · publications & scientific editing · "
+        "methodology & evaluation.",
+        "🎓 <b>교육·학술 연구·지식 실천부</b>\n\n"
+        "🎯 <b>목표:</b> 학술 지식을 실천적 결정·연구·전문 결과물로 바꾸고 지식 공유 문화를 강화합니다.\n\n"
+        "📌 <b>주요 업무:</b>\n"
+        "• 연구 방법론·학술 글쓰기·데이터 분석·자료 활용 트레이닝;\n• 논문, 정책 브리프, 분석 보고서, 설문 조사;\n"
+        "• 대학·연구소·전문가와의 연구 협력;\n• 세미나, 공개 강연, 독서 토론, 지식 공유 모임;\n• 학문적 정직성과 연구 윤리 확산.\n\n"
+        "👥 <b>구성:</b> 연구 · 학술 프로그램 · 출판·학술 편집 · 방법론·평가 코디네이터."),
+}
+SECTION_KEYS = ("intl", "youth", "media", "law", "innov", "research")
+# Mini App «Klub haqida» uchun hamma bo'limlar bitta matnda
+T["ab_sections_text"] = tuple("\n\n".join(SECTION_INFO[k][i] for k in SECTION_KEYS) for i in range(4))
+
+
+def section_short(key: str, lang: str = "uz") -> str:
+    entry = SECTION_SHORT.get(key)
+    if not entry:
+        return opt("section", key, lang)
+    return to_new(entry[0]) if lang == "un" else entry[_idx(lang)]
+
+
+def section_info(key: str, lang: str = "uz") -> str:
+    text = SECTION_INFO[key][_idx(lang)]
+    return to_new(text) if lang == "un" else text
+
 
 # Qo'lda beriladigan darajalar (admin /daraja buyrug'i bilan); qolganlari davomatdan hisoblanadi
 MANUAL_LEVELS = ("active", "expert", "mentor", "honorary")

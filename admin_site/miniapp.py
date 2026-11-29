@@ -31,7 +31,7 @@ INIT_MAX_AGE = 24 * 3600
 DOC_FILES = {"ustav": "MULOQOT-klubi-ustavi.pdf", "nizom": "MULOQOT-klubi-nizomi.pdf",
              "blanka": "MULOQOT-azolik-blankasi.docx", "taqdimot": "MULOQOT-klubi-taqdimoti.pptx"}
 DOC_NAMES = {"ustav": "Klub ustavi", "nizom": "Klub nizomi", "blanka": "A'zolik blankasi", "taqdimot": "Klub taqdimoti"}
-ABOUT = ["ab_mission", "ab_directions", "ab_modules", "ab_structure", "ab_leaders", "ab_rhythm"]
+ABOUT = ["ab_mission", "ab_sections", "ab_directions", "ab_modules", "ab_structure", "ab_leaders", "ab_rhythm"]
 KINDS = ("question", "suggestion", "complaint")
 
 

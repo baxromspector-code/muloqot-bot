@@ -9,7 +9,7 @@ from aiogram.types import (
 )
 
 from config import BASE_DIR, BUTTON_ICONS
-from texts import DIRECTIONS, LANG_NAMES, OPTIONS, opt, strip_emoji, t
+from texts import DIRECTIONS, LANG_NAMES, OPTIONS, SECTION_KEYS, opt, section_short, strip_emoji, t
 
 log = logging.getLogger("keyboards")
 
@@ -187,7 +187,18 @@ def yes_no_kb(lang: str, prefix: str) -> InlineKeyboardMarkup:
 def single_choice_kb(group: str, lang: str, per_row: int = 1) -> InlineKeyboardMarkup:
     keys = list(OPTIONS[group])
     rows = [keys[i:i + per_row] for i in range(0, len(keys), per_row)]
-    return inline([[(opt(group, k, lang), f"one:{group}:{k}") for k in row] for row in rows])
+    label = (lambda k: section_short(k, lang)) if group == "section" else (lambda k: opt(group, k, lang))
+    return inline([[(label(k), f"one:{group}:{k}") for k in row] for row in rows])
+
+
+def sections_kb(lang: str) -> InlineKeyboardMarkup:
+    """«Klub haqida» → «Bo'limlar»: har bir bo'lim tugmasi batafsil ma'lumotni ochadi."""
+    keys = list(SECTION_KEYS)
+    return inline([[(section_short(k, lang), f"secinfo:{k}") for k in keys[i:i + 2]] for i in range(0, len(keys), 2)])
+
+
+def section_back_kb(lang: str) -> InlineKeyboardMarkup:
+    return inline([[(t("btn_back", lang), "secinfo:list")]])
 
 
 def multi_choice_kb(group: str, lang: str, selected: list[str], per_row: int = 2) -> InlineKeyboardMarkup:
@@ -221,7 +232,8 @@ def appeal_kind_kb(lang: str) -> InlineKeyboardMarkup:
 
 
 def about_kb(lang: str) -> InlineKeyboardMarkup:
-    keys = ["ab_mission", "ab_directions", "ab_modules", "ab_structure", "ab_leaders", "ab_rhythm", "ab_links"]
+    keys = ["ab_mission", "ab_sections", "ab_directions", "ab_modules", "ab_structure", "ab_leaders", "ab_rhythm",
+            "ab_links"]
     rows = [keys[i:i + 2] for i in range(0, len(keys), 2)]
     return inline([[(t(k, lang), f"about:{k}") for k in row] for row in rows])
 

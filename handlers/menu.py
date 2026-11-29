@@ -170,8 +170,33 @@ async def about_section(call: CallbackQuery):
             disable_web_page_preview=True,
         )
         return
+    if key == "ab_sections":
+        await call.message.answer(t("sections_pick", lang), reply_markup=kb.sections_kb(lang))
+        return
     if f"{key}_text" in __import__("texts").T:
         await call.message.answer(t(f"{key}_text", lang))
+
+
+@router.callback_query(F.data.startswith("secinfo:"))
+async def section_info(call: CallbackQuery):
+    """Bo'lim kartasi (maqsad, vazifalar, tarkib); «Orqaga» — ro'yxatga. Bitta xabar ichida almashadi."""
+    from texts import SECTION_INFO
+    key = call.data.split(":")[1]
+    lang = await db.get_lang(call.from_user.id)
+    await call.answer()
+    if key in SECTION_INFO:
+        text, markup = t_section(key, lang), kb.section_back_kb(lang)
+    else:
+        text, markup = t("sections_pick", lang), kb.sections_kb(lang)
+    try:
+        await call.message.edit_text(text, reply_markup=markup)
+    except Exception:  # xabar o'zgarmagan yoki juda eski — yangisini yuboramiz
+        await call.message.answer(text, reply_markup=markup)
+
+
+def t_section(key: str, lang: str) -> str:
+    from texts import section_info
+    return section_info(key, lang)
 
 
 # ---------------- hujjatlar ----------------
